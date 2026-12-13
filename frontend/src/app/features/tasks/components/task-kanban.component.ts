@@ -49,36 +49,36 @@ export interface StatusMove {
     </div>
   `,
   styles: [`
-    .kanban { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .kanban { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
     .column {
-      display: flex; flex-direction: column; min-width: 0; padding: 12px; border-radius: var(--tf-radius);
-      background: #eef0f5; border: 1px solid var(--tf-border);
+      display: flex; flex-direction: column; min-width: 0; padding: 10px; border-radius: 12px;
+      background: color-mix(in srgb, var(--tf-surface-2) 70%, transparent); border: 1px solid var(--tf-border);
     }
     .column[data-status='TODO'] { --dot: var(--tf-todo); }
     .column[data-status='IN_PROGRESS'] { --dot: var(--tf-progress); }
     .column[data-status='DONE'] { --dot: var(--tf-done); }
-    .column-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px 12px; }
-    .column-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+    .column-head { display: flex; align-items: center; gap: 8px; padding: 2px 4px 10px; }
+    .column-head h2 { margin: 0; font-size: 13px; font-weight: 600; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
     .count {
-      margin-left: auto; min-width: 22px; padding: 2px 7px; border-radius: 99px; text-align: center;
-      background: var(--tf-surface); color: var(--tf-muted); font-size: 12px; font-weight: 600;
+      min-width: 20px; padding: 1px 6px; border-radius: 6px; text-align: center;
+      background: var(--tf-surface); border: 1px solid var(--tf-border); color: var(--tf-muted); font-size: 11.5px; font-weight: 600;
     }
-    .drop { display: flex; flex-direction: column; gap: 10px; min-height: 120px; border-radius: 10px; }
-    .drop.cdk-drop-list-receiving { background: rgba(79, 70, 229, .06); outline: 2px dashed rgba(79, 70, 229, .35); outline-offset: 2px; }
+    .drop { display: flex; flex-direction: column; gap: 8px; min-height: 120px; border-radius: 10px; }
+    .drop.cdk-drop-list-receiving { background: color-mix(in srgb, var(--tf-accent) 6%, transparent); outline: 2px dashed color-mix(in srgb, var(--tf-accent) 35%, transparent); outline-offset: 2px; }
     .draggable { cursor: grab; }
     .draggable:active { cursor: grabbing; }
-    .cdk-drag-preview { box-shadow: 0 12px 28px rgba(16, 24, 40, .18); border-radius: var(--tf-radius); transform: rotate(1.5deg); }
+    .cdk-drag-preview { box-shadow: var(--tf-shadow-pop); border-radius: var(--tf-radius); transform: rotate(1.5deg); }
     .cdk-drag-animating, .drop.cdk-drop-list-dragging .draggable:not(.cdk-drag-placeholder) {
       transition: transform 200ms cubic-bezier(0, 0, .2, 1);
     }
     .placeholder {
-      min-height: 72px; border-radius: var(--tf-radius); border: 2px dashed rgba(79, 70, 229, .4);
-      background: rgba(79, 70, 229, .05);
+      min-height: 72px; border-radius: var(--tf-radius); border: 2px dashed color-mix(in srgb, var(--tf-accent) 40%, transparent);
+      background: color-mix(in srgb, var(--tf-accent) 5%, transparent);
     }
     .column-empty {
       margin: 0; padding: 36px 8px; text-align: center; color: var(--tf-muted); font-size: 13px;
-      border: 1px dashed #cfd3df; border-radius: 10px;
+      border: 1px dashed var(--tf-border-strong); border-radius: 10px;
     }
     @media (max-width: 900px) { .kanban { grid-template-columns: 1fr; } }
   `],

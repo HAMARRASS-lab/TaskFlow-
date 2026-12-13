@@ -70,7 +70,7 @@ import { Meeting, PARTICIPANT_STATUS_ICONS, PARTICIPANT_STATUS_LABELS, Participa
     .people { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
     .people li {
       display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px 2px 5px; border-radius: 99px;
-      font-size: 12px; background: #f1f2f6; color: var(--tf-text); word-break: break-all;
+      font-size: 12px; background: var(--tf-hover); color: var(--tf-text); word-break: break-all;
     }
     .people li[data-status='ACCEPTED'] mat-icon { color: var(--tf-done); }
     .people li[data-status='DECLINED'] mat-icon { color: var(--tf-high); }
@@ -80,7 +80,7 @@ import { Meeting, PARTICIPANT_STATUS_ICONS, PARTICIPANT_STATUS_LABELS, Participa
     .answer button { height: 30px; padding: 0 10px; font-size: 13px; }
     .answer button.on { background: var(--tf-accent-soft); border-color: var(--tf-accent); color: var(--tf-accent); }
     .actions { display: flex; flex-direction: column; }
-    .actions button { --mdc-icon-button-state-layer-size: 32px; padding: 4px; color: #9aa0b1; }
+    .actions button { --mdc-icon-button-state-layer-size: 32px; padding: 4px; color: var(--tf-faint); }
     .actions mat-icon { font-size: 18px; width: 18px; height: 18px; }
     .actions .delete:hover { color: var(--tf-high); }
   `],

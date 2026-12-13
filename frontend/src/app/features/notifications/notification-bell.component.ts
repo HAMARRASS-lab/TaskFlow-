@@ -63,7 +63,7 @@ export const NOTIFICATION_POLL_MS = 30_000;
     .badge {
       position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box;
       border-radius: 99px; text-align: center; line-height: 18px; font-size: 11px; font-weight: 700;
-      background: var(--tf-high); color: #fff; pointer-events: none;
+      background: var(--tf-high); color: var(--tf-on-accent); pointer-events: none;
     }
     .head {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;

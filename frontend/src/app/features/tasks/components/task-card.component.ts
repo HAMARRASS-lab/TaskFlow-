@@ -103,47 +103,47 @@ export interface ChecklistToggle {
     :host { display: block; }
     .card {
       position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column;
-      padding: 14px 14px 14px 20px; overflow: hidden;
+      padding: 12px 12px 12px 16px; overflow: hidden;
       background: var(--tf-surface); border: 1px solid var(--tf-border); border-radius: var(--tf-radius);
-      box-shadow: var(--tf-shadow); transition: box-shadow .2s ease, transform .2s ease;
+      box-shadow: var(--tf-shadow); transition: border-color .15s ease, box-shadow .15s ease;
     }
-    .card:hover { box-shadow: var(--tf-shadow-hover); transform: translateY(-1px); }
-    .card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--stripe); }
+    .card:hover { border-color: var(--tf-border-strong); box-shadow: var(--tf-shadow-hover); }
+    .card::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--stripe); }
     .card[data-priority='HIGH'] { --stripe: var(--tf-high); }
     .card[data-priority='MEDIUM'] { --stripe: var(--tf-medium); }
     .card[data-priority='LOW'] { --stripe: var(--tf-low); }
 
     .top { display: flex; align-items: center; gap: 8px; margin: -4px -6px 6px 0; }
     .priority {
-      font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 3px 8px; border-radius: 99px;
+      font-size: 10.5px; font-weight: 600; letter-spacing: .05em; padding: 3px 7px; border-radius: 6px;
     }
-    .priority[data-priority='HIGH'] { color: var(--tf-high); background: #fee2e2; }
-    .priority[data-priority='MEDIUM'] { color: #b45309; background: #fef3c7; }
-    .priority[data-priority='LOW'] { color: #047857; background: #d1fae5; }
+    .priority[data-priority='HIGH'] { color: var(--tf-high-text); background: var(--tf-high-soft); }
+    .priority[data-priority='MEDIUM'] { color: var(--tf-progress-text); background: var(--tf-progress-soft); }
+    .priority[data-priority='LOW'] { color: var(--tf-done-text); background: var(--tf-done-soft); }
     .due { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--tf-muted); }
     .due mat-icon { font-size: 15px; width: 15px; height: 15px; }
     .due.overdue { color: var(--tf-high); font-weight: 500; }
-    .icon-btn { --mdc-icon-button-state-layer-size: 34px; padding: 5px; color: #9aa0b1; }
+    .icon-btn { --mdc-icon-button-state-layer-size: 34px; padding: 5px; color: var(--tf-faint); }
     .icon-btn mat-icon { font-size: 20px; width: 20px; height: 20px; }
     .icon-btn:hover { color: var(--tf-text); }
     .icon-btn.delete:hover { color: var(--tf-high); }
 
-    .title { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; word-break: break-word; }
+    .title { margin: 0; font-size: 14.5px; font-weight: 600; line-height: 1.35; word-break: break-word; }
     .desc {
-      margin: 6px 0 0; color: var(--tf-muted); font-size: 14px; line-height: 1.5;
+      margin: 4px 0 0; color: var(--tf-muted); font-size: 13px; line-height: 1.5;
       display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
     .labels { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
 
     .progress {
       display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 12px; padding: 6px 8px;
-      border: 0; border-radius: 8px; background: #f6f7fb; color: var(--tf-muted); font: inherit; font-size: 12px;
+      border: 0; border-radius: 8px; background: var(--tf-surface-2); color: var(--tf-muted); font: inherit; font-size: 12px;
       cursor: pointer; text-align: left;
     }
-    .progress:hover { background: #eef0f4; }
+    .progress:hover { background: var(--tf-surface-2); }
     .progress mat-icon { font-size: 17px; width: 17px; height: 17px; flex: none; }
     .progress .count { flex: none; font-weight: 500; }
-    .progress .bar { flex: 1; height: 6px; border-radius: 99px; background: #e3e6ee; overflow: hidden; }
+    .progress .bar { flex: 1; height: 6px; border-radius: 99px; background: var(--tf-border); overflow: hidden; }
     .progress .fill { display: block; height: 100%; border-radius: 99px; background: var(--tf-accent); transition: width .3s ease; }
     .progress.complete .fill { background: var(--tf-done); }
     .progress.complete .count { color: var(--tf-done); }
@@ -152,20 +152,20 @@ export interface ChecklistToggle {
     .checklist .checked { text-decoration: line-through; color: var(--tf-muted); }
 
     .card.done .title { text-decoration: line-through; color: var(--tf-muted); }
-    .card.done { background: #fbfcfd; }
+    .card.done { background: var(--tf-bg); }
 
-    .bottom { margin-top: auto; padding-top: 14px; display: flex; align-items: center; gap: 10px; }
+    .bottom { margin-top: auto; padding-top: 12px; display: flex; align-items: center; gap: 10px; }
     .spacer { flex: 1; }
     .watchers { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; color: var(--tf-muted); }
     .watchers mat-icon { font-size: 16px; width: 16px; height: 16px; }
     .status {
-      width: auto; min-width: 128px; padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: 500;
+      width: auto; min-width: 120px; padding: 5px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 500;
       --mat-select-enabled-trigger-text-color: currentColor; --mat-select-enabled-arrow-color: currentColor;
     }
     .status.static { min-width: 0; }
-    .status[data-status='TODO'] { background: #f1f5f9; color: #475569; }
-    .status[data-status='IN_PROGRESS'] { background: #fef3c7; color: #b45309; }
-    .status[data-status='DONE'] { background: #d1fae5; color: #047857; }
+    .status[data-status='TODO'] { background: var(--tf-todo-soft); color: var(--tf-todo-text); }
+    .status[data-status='IN_PROGRESS'] { background: var(--tf-progress-soft); color: var(--tf-progress-text); }
+    .status[data-status='DONE'] { background: var(--tf-done-soft); color: var(--tf-done-text); }
   `],
 })
 export class TaskCardComponent {

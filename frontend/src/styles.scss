@@ -1,96 +1,259 @@
+@use '@angular/material' as mat;
+
+/* ─── Angular Material theme (M3) ─────────────────────────────────────────────
+   Light is the base; dark only swaps colours. The <html data-theme> attribute is
+   set by ThemeService (and by the inline script in index.html before boot). */
+$tf-typography: (brand-family: 'Inter, system-ui, sans-serif', plain-family: 'Inter, system-ui, sans-serif');
+$tf-light: mat.define-theme((
+  color: (theme-type: light, primary: mat.$violet-palette, tertiary: mat.$blue-palette),
+  typography: $tf-typography,
+  density: (scale: 0),
+));
+$tf-dark: mat.define-theme((
+  color: (theme-type: dark, primary: mat.$violet-palette, tertiary: mat.$blue-palette),
+  typography: $tf-typography,
+  density: (scale: 0),
+));
+
+@include mat.core();
+html {
+  @include mat.all-component-themes($tf-light);
+  @include mat.color-variants-backwards-compatibility($tf-light);
+}
+html[data-theme='dark'] {
+  @include mat.all-component-colors($tf-dark);
+  @include mat.color-variants-backwards-compatibility($tf-dark);
+}
+
+/* ─── Design tokens ─────────────────────────────────────────────────────────── */
 :root {
-  --tf-bg: #f6f7fb;
+  color-scheme: light;
+  --tf-bg: #fafafa;
+  --tf-sidebar: #f4f4f5;
   --tf-surface: #ffffff;
-  --tf-border: #e6e8ef;
-  --tf-text: #1b1d29;
-  --tf-muted: #6b7083;
-  --tf-accent: #4f46e5;
-  --tf-accent-soft: #eef0ff;
-  --tf-todo: #64748b;
+  --tf-surface-2: #f4f4f5;
+  --tf-hover: #f0f0f2;
+  --tf-border: #e4e4e7;
+  --tf-border-strong: #d4d4d8;
+  --tf-text: #18181b;
+  --tf-muted: #71717a;
+  --tf-faint: #a1a1aa;
+  --tf-on-accent: #ffffff;
+
+  --tf-accent: #5b4ee6;
+  --tf-accent-hover: #4c3fd6;
+  --tf-accent-soft: #efedfd;
+  --tf-accent-text: #4338ca;
+
+  --tf-todo: #71717a;
+  --tf-todo-soft: #f4f4f5;
+  --tf-todo-text: #52525b;
   --tf-progress: #d97706;
+  --tf-progress-soft: #fef3c7;
+  --tf-progress-text: #b45309;
   --tf-done: #059669;
+  --tf-done-soft: #d1fae5;
+  --tf-done-text: #047857;
   --tf-high: #dc2626;
+  --tf-high-soft: #fee2e2;
+  --tf-high-text: #b91c1c;
   --tf-medium: #d97706;
   --tf-low: #059669;
-  --tf-radius: 14px;
-  --tf-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 1px 3px rgba(16, 24, 40, .06);
-  --tf-shadow-hover: 0 4px 12px rgba(16, 24, 40, .08);
-  --tf-font: Inter, Roboto, "Helvetica Neue", sans-serif;
+  --tf-warn-bg: #fffbeb;
+  --tf-warn-border: #fde68a;
+  --tf-warn-text: #92400e;
 
-  /* Angular Material token overrides */
+  --tf-radius: 10px;
+  --tf-radius-sm: 6px;
+  --tf-shadow: 0 1px 2px rgba(24, 24, 27, .04);
+  --tf-shadow-hover: 0 2px 8px rgba(24, 24, 27, .08);
+  --tf-shadow-pop: 0 12px 32px rgba(24, 24, 27, .16);
+  --tf-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tf-sidebar-width: 240px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --tf-bg: #0c0c0e;
+  --tf-sidebar: #111113;
+  --tf-surface: #18181b;
+  --tf-surface-2: #1f1f23;
+  --tf-hover: #26262b;
+  --tf-border: #2a2a2f;
+  --tf-border-strong: #3f3f46;
+  --tf-text: #ededef;
+  --tf-muted: #a1a1aa;
+  --tf-faint: #71717a;
+  --tf-on-accent: #ffffff;
+
+  --tf-accent: #7c6ff7;
+  --tf-accent-hover: #8f84ff;
+  --tf-accent-soft: rgba(124, 111, 247, .16);
+  --tf-accent-text: #b8b0ff;
+
+  --tf-todo: #a1a1aa;
+  --tf-todo-soft: #27272a;
+  --tf-todo-text: #d4d4d8;
+  --tf-progress: #f59e0b;
+  --tf-progress-soft: rgba(245, 158, 11, .14);
+  --tf-progress-text: #fbbf24;
+  --tf-done: #10b981;
+  --tf-done-soft: rgba(16, 185, 129, .14);
+  --tf-done-text: #34d399;
+  --tf-high: #f87171;
+  --tf-high-soft: rgba(248, 113, 113, .14);
+  --tf-high-text: #fca5a5;
+  --tf-medium: #f59e0b;
+  --tf-low: #10b981;
+  --tf-warn-bg: rgba(245, 158, 11, .1);
+  --tf-warn-border: rgba(245, 158, 11, .25);
+  --tf-warn-text: #fbbf24;
+
+  --tf-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+  --tf-shadow-hover: 0 4px 12px rgba(0, 0, 0, .4);
+  --tf-shadow-pop: 0 16px 40px rgba(0, 0, 0, .55);
+}
+
+/* Material tokens mapped onto ours, so both themes stay in step.
+   The doubled selector outranks the theme mixins above. */
+html[data-theme]:root, html:root:not([data-theme]) {
+  --mat-app-background-color: var(--tf-bg);
+  --mat-app-text-color: var(--tf-text);
+
   --mdc-filled-button-container-color: var(--tf-accent);
-  --mdc-filled-button-container-shape: 10px;
+  --mdc-filled-button-label-text-color: var(--tf-on-accent);
+  --mdc-filled-button-container-shape: 8px;
+  --mdc-filled-button-container-height: 36px;
+  --mdc-outlined-button-container-shape: 8px;
+  --mdc-outlined-button-container-height: 36px;
+  --mdc-outlined-button-outline-color: var(--tf-border-strong);
+  --mdc-outlined-button-label-text-color: var(--tf-text);
+  --mdc-text-button-container-shape: 8px;
   --mdc-text-button-label-text-color: var(--tf-accent);
-  --mdc-outlined-text-field-container-shape: 10px;
+  --mdc-protected-button-container-shape: 8px;
+  --mdc-filled-button-label-text-weight: 500;
+  --mdc-outlined-button-label-text-weight: 500;
+  --mdc-text-button-label-text-weight: 500;
+
+  --mdc-outlined-text-field-container-shape: 8px;
+  --mdc-outlined-text-field-outline-color: var(--tf-border-strong);
+  --mdc-outlined-text-field-hover-outline-color: var(--tf-faint);
   --mdc-outlined-text-field-focus-outline-color: var(--tf-accent);
   --mdc-outlined-text-field-focus-label-text-color: var(--tf-accent);
   --mdc-outlined-text-field-caret-color: var(--tf-accent);
+  --mdc-outlined-text-field-input-text-color: var(--tf-text);
+  --mdc-outlined-text-field-label-text-color: var(--tf-muted);
+  --mat-form-field-container-text-size: 14px;
+  --mat-select-trigger-text-size: 14px;
+  --mat-select-enabled-trigger-text-color: var(--tf-text);
+  --mat-select-panel-background-color: var(--tf-surface);
+  --mat-select-container-elevation-shadow: var(--tf-shadow-pop);
+  --mat-option-label-text-size: 14px;
+  --mat-option-selected-state-layer-color: var(--tf-accent-soft);
+  --mat-option-selected-state-label-text-color: var(--tf-accent-text);
+  --mat-option-hover-state-layer-color: var(--tf-hover);
+
+  --mat-standard-button-toggle-shape: 8px;
+  --mat-standard-button-toggle-height: 34px;
+  --mat-standard-button-toggle-divider-color: var(--tf-border);
+  --mat-standard-button-toggle-background-color: var(--tf-surface);
+  --mat-standard-button-toggle-text-color: var(--tf-muted);
+  --mat-standard-button-toggle-selected-state-background-color: var(--tf-surface-2);
+  --mat-standard-button-toggle-selected-state-text-color: var(--tf-text);
+  --mat-standard-button-toggle-label-text-size: 13px;
+  --mat-standard-button-toggle-label-text-weight: 500;
+
+  --mdc-dialog-container-shape: 14px;
+  --mdc-dialog-container-color: var(--tf-surface);
+  --mdc-dialog-subhead-color: var(--tf-text);
+  --mdc-dialog-supporting-text-color: var(--tf-text);
+  --mdc-dialog-subhead-size: 18px;
+  --mdc-dialog-subhead-weight: 600;
+
+  --mat-menu-container-color: var(--tf-surface);
+  --mat-menu-container-shape: 10px;
+  --mat-menu-item-label-text-size: 14px;
+  --mat-menu-item-label-text-color: var(--tf-text);
+  --mat-menu-item-icon-color: var(--tf-muted);
+  --mat-menu-item-hover-state-layer-color: var(--tf-hover);
+  --mat-menu-container-elevation-shadow: var(--tf-shadow-pop);
+
+  --mat-datepicker-calendar-container-background-color: var(--tf-surface);
+  --mat-datepicker-calendar-container-shape: 12px;
   --mdc-linear-progress-active-indicator-color: var(--tf-accent);
-  --mat-standard-button-toggle-shape: 10px;
-  --mat-standard-button-toggle-selected-state-background-color: var(--tf-accent-soft);
-  --mat-standard-button-toggle-selected-state-text-color: var(--tf-accent);
-  --mdc-dialog-container-shape: 18px;
-  --mdc-dialog-container-color: #ffffff;
-  --mat-select-panel-background-color: #ffffff;
-  --mat-datepicker-calendar-container-background-color: #ffffff;
-  --mdc-filled-button-label-text-font: var(--tf-font);
-  --mdc-text-button-label-text-font: var(--tf-font);
-  --mdc-outlined-button-label-text-font: var(--tf-font);
-  --mdc-outlined-text-field-label-text-font: var(--tf-font);
-  --mat-form-field-container-text-font: var(--tf-font);
-  --mat-form-field-subscript-text-font: var(--tf-font);
-  --mat-select-trigger-text-font: var(--tf-font);
-  --mat-option-label-text-font: var(--tf-font);
-  --mat-standard-button-toggle-label-text-font: var(--tf-font);
-  --mdc-dialog-subhead-font: var(--tf-font);
-  --mdc-dialog-supporting-text-font: var(--tf-font);
-  --mat-toolbar-title-text-font: var(--tf-font);
+  --mdc-linear-progress-track-color: var(--tf-accent-soft);
+  --mdc-checkbox-selected-icon-color: var(--tf-accent);
+  --mdc-checkbox-selected-focus-icon-color: var(--tf-accent);
+  --mdc-checkbox-selected-hover-icon-color: var(--tf-accent);
+  --mdc-checkbox-selected-checkmark-color: var(--tf-on-accent);
+  --mdc-plain-tooltip-container-color: var(--tf-text);
+  --mdc-plain-tooltip-supporting-text-color: var(--tf-bg);
+  --mdc-plain-tooltip-container-shape: 6px;
+  --mdc-snackbar-container-shape: 10px;
+  --mat-divider-color: var(--tf-border);
+  --mdc-chip-outline-color: var(--tf-border);
+  --mat-table-background-color: var(--tf-surface);
 }
 
+/* ─── Base ──────────────────────────────────────────────────────────────────── */
 html, body { height: 100%; }
 body {
   margin: 0;
   font-family: var(--tf-font);
+  font-size: 14px;
   background: var(--tf-bg);
   color: var(--tf-text);
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'cv11', 'ss01';
 }
 body.mat-typography, .mat-typography :is(h1, h2, h3, h4, p, span, strong, a, article) { font-family: var(--tf-font); }
+::selection { background: var(--tf-accent-soft); }
 
 a { color: var(--tf-accent); font-weight: 500; text-decoration: none; }
 a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--tf-accent); outline-offset: 2px; }
 
-.page { max-width: 1100px; margin: 0 auto; padding: 28px 16px 48px; }
+* { scrollbar-width: thin; scrollbar-color: var(--tf-border-strong) transparent; }
+
+/* ─── Page layout shared by every screen ───────────────────────────────────── */
+.page { max-width: 1180px; margin: 0 auto; padding: 28px 32px 56px; box-sizing: border-box; }
+@media (max-width: 760px) { .page { padding: 20px 16px 40px; } }
 .spacer { flex: 1 1 auto; }
 .full-width { width: 100%; }
 .error-text {
-  color: var(--tf-high);
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  border-radius: 10px;
+  color: var(--tf-high-text);
+  background: var(--tf-high-soft);
+  border: 1px solid color-mix(in srgb, var(--tf-high) 30%, transparent);
+  border-radius: 8px;
   padding: 10px 12px;
   margin: 4px 0 16px;
   font-size: 14px;
 }
 
-/* Auth screens */
+/* Flat surfaces: borders rather than shadows. */
+.mat-mdc-dialog-surface { border: 1px solid var(--tf-border); }
+.mat-mdc-menu-panel { border: 1px solid var(--tf-border); }
+.mat-mdc-select-panel { border: 1px solid var(--tf-border); }
+.mat-mdc-dialog-container .mdc-dialog__title { letter-spacing: -.01em; }
+.mat-mdc-form-field-hint { color: var(--tf-muted); }
+
+/* ─── Auth screens ──────────────────────────────────────────────────────────── */
 .auth-shell {
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - 56px);
   display: grid;
   place-items: center;
   padding: 32px 16px;
   box-sizing: border-box;
   background:
-    radial-gradient(900px 400px at 10% -10%, #e0e7ff 0%, transparent 60%),
-    radial-gradient(700px 400px at 110% 110%, #dcfce7 0%, transparent 55%);
+    radial-gradient(800px 420px at 50% -10%, var(--tf-accent-soft) 0%, transparent 70%);
 }
 .auth-card {
   width: 100%;
-  max-width: 420px;
+  max-width: 400px;
   background: var(--tf-surface);
   border: 1px solid var(--tf-border);
-  border-radius: 20px;
-  box-shadow: 0 10px 40px rgba(16, 24, 40, .08);
+  border-radius: 14px;
+  box-shadow: var(--tf-shadow-pop);
   padding: 32px 28px 24px;
   box-sizing: border-box;
   position: relative;
@@ -99,15 +262,14 @@ a:hover { text-decoration: underline; }
 .auth-card mat-progress-bar { position: absolute; top: 0; left: 0; right: 0; }
 .auth-head { text-align: center; margin-bottom: 24px; }
 .auth-head .logo {
-  width: 48px; height: 48px; border-radius: 14px; margin: 0 auto 14px;
-  display: grid; place-items: center; color: #fff;
-  background: linear-gradient(135deg, #6366f1, #4f46e5);
-  box-shadow: 0 6px 16px rgba(79, 70, 229, .35);
+  width: 44px; height: 44px; border-radius: 12px; margin: 0 auto 16px;
+  display: grid; place-items: center; color: var(--tf-on-accent);
+  background: var(--tf-accent);
 }
-.auth-head h1 { margin: 0 0 6px; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+.auth-head h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; letter-spacing: -.015em; }
 .auth-head p { margin: 0; color: var(--tf-muted); font-size: 14px; }
-.auth-card .submit { height: 46px; font-size: 15px; margin-top: 4px; }
+.auth-card .submit { height: 42px; font-size: 14px; margin-top: 4px; }
 .auth-foot { text-align: center; color: var(--tf-muted); font-size: 14px; margin: 22px 0 0 !important; }
 
-/* The notifications menu (toolbar bell) is wider than a regular menu. */
+/* The notifications menu is wider than a regular menu. */
 .mat-mdc-menu-panel.tf-notifications-menu { width: 360px; max-width: calc(100vw - 32px); max-height: 70vh; }

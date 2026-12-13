@@ -78,9 +78,9 @@ import { UserFormDialogComponent } from './user-form-dialog.component';
     </div>
   `,
   styles: [`
-    .page { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+
     .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-    .head h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+    .head h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
     .head p, .muted { margin: 4px 0 0; color: var(--tf-muted); font-size: 14px; }
     .error { color: var(--tf-high); }
     .loading { margin-bottom: 12px; }
@@ -97,12 +97,12 @@ import { UserFormDialogComponent } from './user-form-dialog.component';
     .name:hover { color: var(--tf-accent); }
     em { font-style: normal; color: var(--tf-muted); margin-left: 4px; }
     .email { color: var(--tf-muted); word-break: break-all; }
-    .role { padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #f1f5f9; color: #475569; }
+    .role { padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--tf-todo-soft); color: var(--tf-todo-text); }
     .role[data-role='ADMIN'] { background: var(--tf-accent-soft); color: var(--tf-accent); }
     .actions { text-align: right; white-space: nowrap; }
     .actions button { color: var(--tf-muted); }
 
-    @media (max-width: 760px) { .page { padding: 24px 16px; } .hide-sm { display: none; } }
+    @media (max-width: 760px) { .hide-sm { display: none; } }
   `],
 })
 export class AdminUsersComponent implements OnInit {
