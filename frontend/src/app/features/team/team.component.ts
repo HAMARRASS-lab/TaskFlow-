@@ -92,9 +92,9 @@ import { AdminService, AdminUser } from '../admin/admin.service';
     </div>
   `,
   styles: [`
-    .page { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+
     .head { margin-bottom: 24px; }
-    .head h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+    .head h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
     .head p, .muted { margin: 4px 0 0; color: var(--tf-muted); font-size: 14px; }
     .error { color: var(--tf-high); }
 
@@ -108,25 +108,25 @@ import { AdminService, AdminUser } from '../admin/admin.service';
       display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px;
       color: var(--tf-text); text-decoration: none;
     }
-    .owner:hover { background: #f1f2f6; }
+    .owner:hover { background: var(--tf-hover); }
     .owner.active { background: var(--tf-accent-soft); }
     .avatar {
       flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
       background: var(--tf-accent-soft); color: var(--tf-accent); font-size: 13px; font-weight: 700;
     }
-    .owner.active .avatar { background: var(--tf-accent); color: #fff; }
+    .owner.active .avatar { background: var(--tf-accent); color: var(--tf-on-accent); }
     .who { display: flex; flex-direction: column; min-width: 0; flex: 1; }
     .who strong { font-size: 14px; font-weight: 600; }
     .who em { font-style: normal; font-weight: 400; color: var(--tf-muted); margin-left: 4px; }
     .who small { color: var(--tf-muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .count {
       min-width: 24px; padding: 2px 8px; box-sizing: border-box; border-radius: 99px; text-align: center;
-      background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 600;
+      background: var(--tf-todo-soft); color: var(--tf-todo-text); font-size: 12px; font-weight: 600;
     }
 
     .tasks-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
     .query { display: block; margin-bottom: 16px; }
-    .tasks-head h2 { margin: 0; font-size: 20px; font-weight: 700; }
+    .tasks-head h2 { margin: 0; font-size: 16px; font-weight: 600; }
     .loading { margin-bottom: 12px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
     .empty { grid-column: 1 / -1; }
@@ -138,7 +138,7 @@ import { AdminService, AdminUser } from '../admin/admin.service';
     }
     .placeholder mat-icon { font-size: 36px; width: 36px; height: 36px; }
 
-    @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } .page { padding: 24px 16px; } }
+    @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
   `],
 })
 export class TeamComponent implements OnInit {

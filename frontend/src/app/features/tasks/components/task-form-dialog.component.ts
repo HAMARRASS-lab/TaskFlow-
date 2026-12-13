@@ -187,7 +187,7 @@ export interface TaskFormData {
     .checklist h3 { display: flex; gap: 8px; align-items: baseline; margin: 0 0 6px; font-size: 14px; font-weight: 600; }
     .muted { color: var(--tf-muted); font-weight: 400; font-size: 13px; }
     .item { display: flex; align-items: center; gap: 2px; border-radius: 8px; }
-    .item:hover { background: #f6f7fb; }
+    .item:hover { background: var(--tf-surface-2); }
     .item-title {
       flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 14px; padding: 8px 4px;
       color: var(--tf-text); outline: none; border-bottom: 1px solid transparent;
@@ -196,7 +196,7 @@ export interface TaskFormData {
     .item-title.checked { text-decoration: line-through; color: var(--tf-muted); }
     .item.add { padding-left: 10px; color: var(--tf-muted); }
     .item.add mat-icon { font-size: 20px; width: 20px; height: 20px; margin-right: 8px; }
-    .remove { --mdc-icon-button-state-layer-size: 32px; padding: 4px; color: #9aa0b1; }
+    .remove { --mdc-icon-button-state-layer-size: 32px; padding: 4px; color: var(--tf-faint); }
     .remove mat-icon { font-size: 18px; width: 18px; height: 18px; }
   `],
 })

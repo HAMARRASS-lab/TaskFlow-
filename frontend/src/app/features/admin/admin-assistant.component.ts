@@ -55,10 +55,10 @@ export interface ChatMessage {
     .messages { display: flex; flex-direction: column; gap: 8px; padding: 16px; max-height: 320px; overflow-y: auto; }
     .msg {
       margin: 0; padding: 8px 12px; max-width: 80%; border-radius: 12px; font-size: 14px; white-space: pre-wrap;
-      align-self: flex-start; background: #f1f2f6; color: var(--tf-text);
+      align-self: flex-start; background: var(--tf-hover); color: var(--tf-text);
     }
-    .msg.user { align-self: flex-end; background: var(--tf-accent); color: #fff; }
-    .msg.error { background: #fdecec; color: var(--tf-high); }
+    .msg.user { align-self: flex-end; background: var(--tf-accent); color: var(--tf-on-accent); }
+    .msg.error { background: var(--tf-high-soft); color: var(--tf-high); }
     .msg.typing { color: var(--tf-muted); font-style: italic; }
     .suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
     form { display: flex; align-items: center; gap: 4px; padding: 8px 8px 8px 16px; border-top: 1px solid var(--tf-border); }

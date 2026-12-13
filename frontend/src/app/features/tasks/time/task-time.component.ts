@@ -152,7 +152,7 @@ import { TimeService } from './time.service';
     @keyframes pulse { 50% { opacity: .3; } }
     .note { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--tf-muted); }
     time { margin-left: auto; color: var(--tf-muted); font-size: 12px; white-space: nowrap; }
-    .remove { --mdc-icon-button-state-layer-size: 28px; padding: 2px; color: #9aa0b1; }
+    .remove { --mdc-icon-button-state-layer-size: 28px; padding: 2px; color: var(--tf-faint); }
     .remove mat-icon { font-size: 16px; width: 16px; height: 16px; }
     .error-text { margin: 8px 0 0; color: var(--tf-high); font-size: 13px; }
   `],

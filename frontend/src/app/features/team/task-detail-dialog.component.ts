@@ -124,17 +124,17 @@ export interface TaskDetailData {
   styles: [`
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .chip {
-      display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px;
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px;
       font-size: 12px; font-weight: 600;
     }
     .chip mat-icon { font-size: 15px; width: 15px; height: 15px; }
-    .priority[data-priority='HIGH'] { color: var(--tf-high); background: #fee2e2; }
-    .priority[data-priority='MEDIUM'] { color: #b45309; background: #fef3c7; }
-    .priority[data-priority='LOW'] { color: #047857; background: #d1fae5; }
-    .status[data-status='TODO'] { background: #f1f5f9; color: #475569; }
-    .status[data-status='IN_PROGRESS'] { background: #fef3c7; color: #b45309; }
-    .status[data-status='DONE'] { background: #d1fae5; color: #047857; }
-    .chip.overdue { color: var(--tf-high); background: #fee2e2; }
+    .priority[data-priority='HIGH'] { color: var(--tf-high); background: var(--tf-high-soft); }
+    .priority[data-priority='MEDIUM'] { color: var(--tf-progress-text); background: var(--tf-progress-soft); }
+    .priority[data-priority='LOW'] { color: var(--tf-done-text); background: var(--tf-done-soft); }
+    .status[data-status='TODO'] { background: var(--tf-todo-soft); color: var(--tf-todo-text); }
+    .status[data-status='IN_PROGRESS'] { background: var(--tf-progress-soft); color: var(--tf-progress-text); }
+    .status[data-status='DONE'] { background: var(--tf-done-soft); color: var(--tf-done-text); }
+    .chip.overdue { color: var(--tf-high); background: var(--tf-high-soft); }
 
     h3 { margin: 0 0 4px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--tf-muted); }
     .desc { margin: 0 0 20px; white-space: pre-wrap; word-break: break-word; line-height: 1.55; color: var(--tf-text); }

@@ -54,7 +54,7 @@ import { MeetingService } from '../meeting.service';
     p { font-size: 14px; line-height: 1.55; }
     .url {
       display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; border-radius: 10px;
-      background: #f1f2f6; border: 1px solid var(--tf-border);
+      background: var(--tf-hover); border: 1px solid var(--tf-border);
     }
     .url code { flex: 1; min-width: 0; font-size: 12px; word-break: break-all; }
     ol { padding-left: 20px; font-size: 14px; line-height: 1.7; }

@@ -140,7 +140,7 @@ const MAX_EVENTS_PER_CELL = 3;
   `,
   styles: [`
     .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-    .head h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+    .head h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
     .head p { margin: 4px 0 0; color: var(--tf-muted); font-size: 14px; }
     .new, .sync { height: 42px; padding: 0 18px; }
     .head-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
@@ -166,25 +166,25 @@ const MAX_EVENTS_PER_CELL = 3;
       cursor: pointer; outline: none; transition: background .15s ease;
     }
     .day:focus-visible { box-shadow: inset 0 0 0 2px var(--tf-accent); }
-    .day.other { background: #fafafc; }
-    .day.other .num { color: #b4b8c5; }
+    .day.other { background: var(--tf-bg); }
+    .day.other .num { color: var(--tf-faint); }
     .day.selected { background: var(--tf-accent-soft); }
     .num {
       align-self: flex-start; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
       font-size: 13px; font-weight: 500;
     }
-    .day.today .num { background: var(--tf-accent); color: #fff; font-weight: 600; }
+    .day.today .num { background: var(--tf-accent); color: var(--tf-on-accent); font-weight: 600; }
 
     .event {
       all: unset; box-sizing: border-box; width: 100%; padding: 2px 6px; border-radius: 6px;
       font-size: 12px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      background: #e0e7ff; color: #3730a3; border-left: 3px solid var(--tf-accent); cursor: pointer;
+      background: var(--tf-accent-soft); color: var(--tf-accent-text); border-left: 3px solid var(--tf-accent); cursor: pointer;
     }
     .event:focus-visible { outline: 2px solid var(--tf-accent); }
     .event .time { font-weight: 600; }
-    .event.shared { background: #d1fae5; color: #065f46; border-left-color: var(--tf-done); }
-    .event[data-answer='PENDING'] { background: #fff; border: 1px dashed var(--tf-done); border-left-width: 3px; }
-    .event[data-answer='DECLINED'] { background: #f1f2f6; color: var(--tf-muted); border-left-color: #b4b8c5; text-decoration: line-through; }
+    .event.shared { background: var(--tf-done-soft); color: var(--tf-done-text); border-left-color: var(--tf-done); }
+    .event[data-answer='PENDING'] { background: var(--tf-surface); border: 1px dashed var(--tf-done); border-left-width: 3px; }
+    .event[data-answer='DECLINED'] { background: var(--tf-hover); color: var(--tf-muted); border-left-color: var(--tf-faint); text-decoration: line-through; }
     .more { font-size: 11px; color: var(--tf-muted); padding-left: 4px; }
     .task-flag {
       margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 2px;
@@ -200,7 +200,7 @@ const MAX_EVENTS_PER_CELL = 3;
     .empty > mat-icon { font-size: 32px; width: 32px; height: 32px; color: var(--tf-accent); }
     .empty p { margin: 6px 0 14px; font-size: 14px; }
     h5 { display: flex; align-items: center; gap: 6px; margin: 16px 0 6px; font-size: 13px; color: var(--tf-muted); }
-    .invitations { margin: -16px -16px 16px; padding: 4px 16px; background: #f0fdf4; border-bottom: 1px solid var(--tf-border); border-radius: var(--tf-radius) var(--tf-radius) 0 0; }
+    .invitations { margin: -16px -16px 16px; padding: 4px 16px; background: var(--tf-done-soft); border-bottom: 1px solid var(--tf-border); border-radius: var(--tf-radius) var(--tf-radius) 0 0; }
     .task { display: flex; align-items: center; gap: 6px; margin: 4px 0; font-size: 14px; }
     h5 mat-icon, .task mat-icon { font-size: 16px; width: 16px; height: 16px; }
     .task mat-icon { color: var(--tf-progress); }
@@ -215,7 +215,7 @@ const MAX_EVENTS_PER_CELL = 3;
       .event { font-size: 0; padding: 0; height: 6px; border-left: 0; background: var(--tf-accent); }
       .more { display: none; }
       .nav h2 { min-width: 0; font-size: 16px; }
-      .head h1 { font-size: 24px; }
+      .head h1 { font-size: 20px; }
     }
   `],
 })

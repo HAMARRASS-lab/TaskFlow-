@@ -129,24 +129,25 @@ import { tasksFeature } from './store/tasks.reducer';
   `,
   styles: [`
     .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-    .head h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+    .head h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
     .head p { margin: 4px 0 0; color: var(--tf-muted); font-size: 14px; }
     .new { height: 42px; padding: 0 18px; }
 
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
     .stat {
-      display: flex; align-items: center; gap: 14px; padding: 16px 18px;
+      display: flex; align-items: center; gap: 12px; padding: 14px 16px;
       background: var(--tf-surface); border: 1px solid var(--tf-border);
       border-radius: var(--tf-radius); box-shadow: var(--tf-shadow);
     }
     .stat div { display: flex; flex-direction: column; }
-    .stat strong { font-size: 26px; font-weight: 700; line-height: 1.1; }
-    .stat div span { color: var(--tf-muted); font-size: 13px; }
-    .icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; }
-    .icon.total { background: var(--tf-accent-soft); color: var(--tf-accent); }
-    .icon.todo { background: #f1f5f9; color: var(--tf-todo); }
-    .icon.progress { background: #fef3c7; color: var(--tf-progress); }
-    .icon.done { background: #d1fae5; color: var(--tf-done); }
+    .stat strong { font-size: 22px; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .stat div span { color: var(--tf-muted); font-size: 12.5px; }
+    .icon mat-icon { font-size: 18px; width: 18px; height: 18px; }
+    .icon { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+    .icon.total { background: var(--tf-accent-soft); color: var(--tf-accent-text); }
+    .icon.todo { background: var(--tf-todo-soft); color: var(--tf-todo-text); }
+    .icon.progress { background: var(--tf-progress-soft); color: var(--tf-progress-text); }
+    .icon.done { background: var(--tf-done-soft); color: var(--tf-done-text); }
 
     .completion {
       background: var(--tf-surface); border: 1px solid var(--tf-border); border-radius: var(--tf-radius);
@@ -154,8 +155,8 @@ import { tasksFeature } from './store/tasks.reducer';
     }
     .completion-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--tf-muted); margin-bottom: 8px; }
     .completion-label strong { color: var(--tf-text); }
-    .track { height: 8px; border-radius: 99px; background: #eef0f4; overflow: hidden; }
-    .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #6366f1, #10b981); transition: width .4s ease; }
+    .track { height: 6px; border-radius: 99px; background: var(--tf-surface-2); overflow: hidden; }
+    .fill { height: 100%; border-radius: 99px; background: var(--tf-accent); transition: width .4s ease; }
 
     .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
     .query { display: block; margin-bottom: 16px; }
@@ -164,13 +165,13 @@ import { tasksFeature } from './store/tasks.reducer';
 
     .loading { margin-bottom: 12px; border-radius: 99px; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
     .empty {
       grid-column: 1 / -1; text-align: center; padding: 48px 16px; color: var(--tf-muted);
       background: var(--tf-surface); border: 1px dashed var(--tf-border); border-radius: var(--tf-radius);
     }
     .empty-icon {
-      width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 12px; display: grid; place-items: center;
+      width: 48px; height: 48px; border-radius: 12px; margin: 0 auto 12px; display: grid; place-items: center;
       background: var(--tf-accent-soft); color: var(--tf-accent);
     }
     .empty h3 { margin: 0 0 4px; color: var(--tf-text); font-size: 16px; font-weight: 600; }
@@ -179,7 +180,7 @@ import { tasksFeature } from './store/tasks.reducer';
     @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 420px) {
       .grid { grid-template-columns: 1fr; }
-      .head h1 { font-size: 24px; }
+      .head h1 { font-size: 20px; }
     }
   `],
 })
