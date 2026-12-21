@@ -27,6 +27,13 @@ describe('TimeReportComponent', () => {
       { id: 7, title: 'Write the docs', estimateMinutes: 300, seconds: 6 * 3600 },
       { id: 8, title: 'Fix the build', estimateMinutes: null, seconds: 4 * 3600 },
     ],
+    estimates: {
+      taskCount: 2, overCount: 1, doneCount: 1, doneEstimatedSeconds: 5 * 3600, doneLoggedSeconds: 8 * 3600,
+      tasks: [
+        { id: 7, title: 'Write the docs', status: 'DONE', estimateMinutes: 300, loggedSeconds: 8 * 3600 },
+        { id: 9, title: 'Plan the demo', status: 'IN_PROGRESS', estimateMinutes: 120, loggedSeconds: 3600 },
+      ],
+    },
     ...patch,
   });
 
@@ -69,8 +76,25 @@ describe('TimeReportComponent', () => {
     expect($$('week-col')[2].getAttribute('aria-label')).toBe('Week of Oct 19: 7h');
     expect(text('by-user')).toContain('Alice Martin8h');
     expect(text('by-label')).toContain('No label');
-    expect(text('top-tasks')).toContain('Write the docs6h5hwarning1h over');
-    expect(text('top-tasks')).toContain('No estimate');
+    expect(text('top-tasks')).toContain('Write the docs6h');
+  });
+
+  it('compares the estimates with all the time logged on the tasks', () => {
+    load(report());
+
+    expect(text('estimate-summary')).toContain('Completed tasks (1): 60% over, 8h logged for 5h estimated.');
+    expect(text('estimate-summary')).toContain('1 of 2 tasks over their estimate.');
+    expect(text('estimates')).toContain('5h8hwarning3h over');
+    expect(text('estimates')).toContain('2h1hcheck_circle1h left');
+  });
+
+  it('says so when no estimated task was worked on', () => {
+    load(report({
+      estimates: { taskCount: 0, overCount: 0, doneCount: 0, doneEstimatedSeconds: 0, doneLoggedSeconds: 0, tasks: [] },
+    }));
+
+    expect($('estimates')).toBeNull();
+    expect($('no-estimates')).not.toBeNull();
   });
 
   it('shows a tooltip for the week under the pointer, and a table on demand', () => {

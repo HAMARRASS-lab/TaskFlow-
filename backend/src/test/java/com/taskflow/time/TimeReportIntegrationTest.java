@@ -2,6 +2,8 @@ package com.taskflow.time;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.taskflow.task.TaskRepository;
+import com.taskflow.user.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -10,13 +12,16 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.Duration;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /** Time reports end to end: the query on H2, the JSON report, the CSV download and the date checks. */
@@ -30,6 +35,15 @@ class TimeReportIntegrationTest {
 
     @Autowired
     private ObjectMapper json;
+
+    @Autowired
+    private TimeEntryRepository entries;
+
+    @Autowired
+    private TaskRepository tasks;
+
+    @Autowired
+    private UserRepository users;
 
     private record Account(long id, String bearer) {
     }
@@ -57,6 +71,32 @@ class TimeReportIntegrationTest {
         mvc.perform(post("/api/tasks/{id}/time/entries", taskId).header("Authorization", user.bearer())
                         .contentType(MediaType.APPLICATION_JSON).content("{\"minutes\":%d}".formatted(minutes)))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    void estimatesAreComparedWithEveryonesTime() throws Exception {
+        Account alice = register("Alice");
+        Account bob = register("Bob");
+        long task = createTask(alice, "Shared work", "[]");
+        mvc.perform(put("/api/tasks/{id}/time/estimate", task).header("Authorization", alice.bearer())
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"minutes\":60}"))
+                .andExpect(status().isOk());
+        log(alice, task, 45);
+        // someone else's time, from before the period
+        entries.save(new TimeEntry(tasks.getReferenceById(task), users.getReferenceById(bob.id()),
+                LocalDateTime.now().minusMonths(2), Duration.ofMinutes(30), null));
+
+        mvc.perform(get("/api/time/report").header("Authorization", alice.bearer())
+                        .param("from", LocalDate.now().minusDays(1).toString()).param("to", LocalDate.now().toString())
+                        .param("userId", String.valueOf(alice.id())))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalSeconds").value(45 * 60))
+                .andExpect(jsonPath("$.estimates.taskCount").value(1))
+                .andExpect(jsonPath("$.estimates.overCount").value(1))
+                .andExpect(jsonPath("$.estimates.doneCount").value(0))
+                .andExpect(jsonPath("$.estimates.tasks[0].status").value("TODO"))
+                .andExpect(jsonPath("$.estimates.tasks[0].estimateMinutes").value(60))
+                .andExpect(jsonPath("$.estimates.tasks[0].loggedSeconds").value(75 * 60));
     }
 
     @Test

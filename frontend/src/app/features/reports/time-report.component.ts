@@ -13,11 +13,11 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { errorMessage } from '../../core/api';
 import { UserDirectoryService } from '../../core/user-directory.service';
 import { LabelChipComponent } from '../tasks/components/label-chip.component';
-import { UserSummary } from '../tasks/task.models';
-import { estimateStatus, formatDuration } from '../tasks/time/time.models';
+import { STATUS_LABELS, UserSummary } from '../tasks/task.models';
+import { formatDuration } from '../tasks/time/time.models';
 import {
-  DateRange, MAX_REPORT_DAYS, REPORT_PRESETS, ReportPreset, TimeReport, hourTicks, isoDate, presetRange, rangeDays,
-  shortDate,
+  DateRange, MAX_REPORT_DAYS, REPORT_PRESETS, ReportPreset, TimeReport, estimateAccuracy, estimateDifference, hourTicks,
+  isoDate, presetRange, rangeDays, shortDate,
 } from './report.models';
 import { ReportService } from './report.service';
 
@@ -164,21 +164,12 @@ import { ReportService } from './report.service';
           <h2>Tasks with the most time</h2>
           @if (r.topTasks.length) {
             <table class="table" data-cy="top-tasks">
-              <thead><tr><th>Task</th><th class="num">Logged</th><th class="num">Estimate</th><th>Against the estimate</th></tr></thead>
+              <thead><tr><th>Task</th><th class="num">Logged</th></tr></thead>
               <tbody>
                 @for (t of r.topTasks; track t.id) {
                   <tr>
                     <td>{{ t.title }}</td>
                     <td class="num">{{ duration(t.seconds) }}</td>
-                    <td class="num">{{ t.estimateMinutes ? duration(t.estimateMinutes * 60) : '—' }}</td>
-                    <td>
-                      @if (t.estimateMinutes) {
-                        @let s = status(t.seconds, t.estimateMinutes);
-                        <span class="status" [class.over]="s.over">
-                          <mat-icon>{{ s.over ? 'warning' : 'check_circle' }}</mat-icon>{{ s.text }}
-                        </span>
-                      } @else { <span class="muted">No estimate</span> }
-                    </td>
                   </tr>
                 }
               </tbody>
@@ -186,6 +177,48 @@ import { ReportService } from './report.service';
             <p class="muted note">Time logged in this period only.</p>
           } @else {
             <p class="muted">No time logged in this period.</p>
+          }
+        </section>
+
+        <section class="card">
+          <h2>Estimate vs. actual</h2>
+          <p class="muted note">
+            Estimated tasks worked on in this period, with all the time ever logged on them, by anyone.
+          </p>
+          @if (r.estimates.taskCount) {
+            <p class="summary" data-cy="estimate-summary">
+              @if (accuracy(r.estimates); as a) {
+                Completed tasks ({{ r.estimates.doneCount }}): <strong>{{ a }}</strong>,
+                {{ duration(r.estimates.doneLoggedSeconds) }} logged for {{ duration(r.estimates.doneEstimatedSeconds) }} estimated.
+              } @else { No completed tasks yet. }
+              {{ r.estimates.overCount }} of {{ r.estimates.taskCount }} tasks over their estimate.
+            </p>
+            <div class="scroll">
+              <table class="table" data-cy="estimates">
+                <thead><tr><th>Task</th><th>Status</th><th class="num">Estimate</th><th class="num">Actual</th><th>Difference</th></tr></thead>
+                <tbody>
+                  @for (t of r.estimates.tasks; track t.id) {
+                    @let d = difference(t);
+                    <tr>
+                      <td>{{ t.title }}</td>
+                      <td>{{ statusLabels[t.status] }}</td>
+                      <td class="num">{{ duration(t.estimateMinutes * 60) }}</td>
+                      <td class="num">{{ duration(t.loggedSeconds) }}</td>
+                      <td>
+                        <span class="status" [class.over]="d.over">
+                          <mat-icon>{{ d.over ? 'warning' : 'check_circle' }}</mat-icon>{{ d.text }}
+                        </span>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+            @if (r.estimates.taskCount > r.estimates.tasks.length) {
+              <p class="muted note">Showing the {{ r.estimates.tasks.length }} furthest over their estimate.</p>
+            }
+          } @else {
+            <p class="muted" data-cy="no-estimates">No estimated tasks were worked on in this period.</p>
           }
         </section>
       }
@@ -262,6 +295,8 @@ import { ReportService } from './report.service';
     .table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--tf-muted); padding: 6px 8px; border-bottom: 1px solid var(--tf-border); }
     .table td { padding: 8px; border-bottom: 1px solid var(--tf-hover); }
     .table .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .summary { margin: 12px 0 0; font-size: 14px; }
+    .scroll { overflow-x: auto; }
     .status { display: inline-flex; align-items: center; gap: 4px; color: var(--tf-done); }
     .status.over { color: var(--tf-high); }
     .status mat-icon { font-size: 16px; width: 16px; height: 16px; }
@@ -284,7 +319,9 @@ export class TimeReportComponent implements OnInit {
   readonly presets = REPORT_PRESETS;
   readonly duration = formatDuration;
   readonly date = shortDate;
-  readonly status = estimateStatus;
+  readonly accuracy = estimateAccuracy;
+  readonly difference = estimateDifference;
+  readonly statusLabels = STATUS_LABELS;
 
   readonly preset = signal<ReportPreset | null>('LAST_4_WEEKS');
   readonly range = signal<DateRange>(presetRange('LAST_4_WEEKS', new Date()));

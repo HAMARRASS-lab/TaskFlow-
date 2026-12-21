@@ -19,6 +19,13 @@ describe('Time reports', () => {
       { id: 2, title: 'Kanban drag-and-drop', estimateMinutes: 1200, seconds: 43_200 },
       { id: 3, title: 'Write Cypress tests', estimateMinutes: null, seconds: 21_600 },
     ],
+    estimates: {
+      taskCount: 2, overCount: 1, doneCount: 1, doneEstimatedSeconds: 54_000, doneLoggedSeconds: 64_800,
+      tasks: [
+        { id: 1, title: 'Implement JWT auth', status: 'DONE', estimateMinutes: 900, loggedSeconds: 64_800 },
+        { id: 2, title: 'Kanban drag-and-drop', status: 'IN_PROGRESS', estimateMinutes: 1200, loggedSeconds: 43_200 },
+      ],
+    },
   };
 
   beforeEach(() => {
@@ -34,7 +41,8 @@ describe('Time reports', () => {
     cy.get('[data-cy=total]').should('have.text', '42h');
     cy.get('[data-cy=week-col]').should('have.length', 13);
     cy.get('[data-cy=by-user]').should('contain', 'Bob Durand').and('contain', '16h');
-    cy.get('[data-cy=top-tasks]').should('contain', '3h over');
+    cy.get('[data-cy=estimate-summary]').should('contain', '20% over');
+    cy.get('[data-cy=estimates]').should('contain', '3h over').and('contain', '8h left');
     cy.screenshot('time-report', { capture: 'fullPage' });
 
     cy.get('[data-cy=report-user]').click();

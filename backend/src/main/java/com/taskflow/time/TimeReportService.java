@@ -2,6 +2,10 @@ package com.taskflow.time;
 
 import com.taskflow.common.BadRequestException;
 import com.taskflow.task.Task;
+import com.taskflow.task.TaskStatus;
+import com.taskflow.time.TimeEntryRepository.TaskSeconds;
+import com.taskflow.time.TimeReportDtos.EstimateReport;
+import com.taskflow.time.TimeReportDtos.EstimatedTask;
 import com.taskflow.time.TimeReportDtos.LabelTotal;
 import com.taskflow.time.TimeReportDtos.TaskTotal;
 import com.taskflow.time.TimeReportDtos.TimeReportResponse;
@@ -20,6 +24,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * Time logged over a period, totalled per user, label, week and task, and the entries themselves as CSV. Like the
@@ -40,7 +45,7 @@ public class TimeReportService {
         List<TimeEntry> list = load(from, to, userId);
         long total = list.stream().mapToLong(TimeEntry::getSeconds).sum();
         return new TimeReportResponse(from, to, userId, total, list.size(), byUser(list), byLabel(list),
-                byWeek(list, from, to), topTasks(list));
+                byWeek(list, from, to), topTasks(list), estimates(list));
     }
 
     public String csv(LocalDate from, LocalDate to, Long userId) {
@@ -118,6 +123,36 @@ public class TimeReportService {
                 .sorted(Comparator.comparingLong(TaskTotal::seconds).reversed().thenComparing(TaskTotal::id))
                 .limit(TimeReportDtos.TOP_TASKS)
                 .toList();
+    }
+
+    private EstimateReport estimates(List<TimeEntry> list) {
+        Map<Long, Task> tasks = new LinkedHashMap<>();
+        for (TimeEntry e : list) {
+            if (e.getTask().getEstimateMinutes() != null) {
+                tasks.putIfAbsent(e.getTask().getId(), e.getTask());
+            }
+        }
+        if (tasks.isEmpty()) {
+            return new EstimateReport(0, 0, 0, 0, 0, List.of());
+        }
+        Map<Long, Long> logged = entries.sumFinishedByTask(tasks.keySet()).stream()
+                .collect(Collectors.toMap(TaskSeconds::getTaskId, TaskSeconds::getSeconds));
+        List<EstimatedTask> compared = tasks.values().stream()
+                .map(t -> new EstimatedTask(t.getId(), t.getTitle(), t.getStatus(), t.getEstimateMinutes(),
+                        logged.getOrDefault(t.getId(), 0L)))
+                .sorted(Comparator.comparingLong(TimeReportService::overrun).reversed()
+                        .thenComparing(EstimatedTask::id))
+                .toList();
+        List<EstimatedTask> done = compared.stream().filter(t -> t.status() == TaskStatus.DONE).toList();
+        return new EstimateReport(compared.size(), (int) compared.stream().filter(t -> overrun(t) > 0).count(),
+                done.size(), done.stream().mapToLong(t -> t.estimateMinutes() * 60L).sum(),
+                done.stream().mapToLong(EstimatedTask::loggedSeconds).sum(),
+                compared.stream().limit(TimeReportDtos.ESTIMATED_TASKS).toList());
+    }
+
+    /** Seconds logged beyond the estimate; negative when under it. */
+    private static long overrun(EstimatedTask t) {
+        return t.loggedSeconds() - t.estimateMinutes() * 60L;
     }
 
     private static LocalDate monday(LocalDate day) {
