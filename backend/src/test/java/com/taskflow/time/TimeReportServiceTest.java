@@ -2,6 +2,10 @@ package com.taskflow.time;
 
 import com.taskflow.common.BadRequestException;
 import com.taskflow.task.Task;
+import com.taskflow.task.TaskStatus;
+import com.taskflow.time.TimeEntryRepository.TaskSeconds;
+import com.taskflow.time.TimeReportDtos.EstimateReport;
+import com.taskflow.time.TimeReportDtos.EstimatedTask;
 import com.taskflow.time.TimeReportDtos.LabelTotal;
 import com.taskflow.time.TimeReportDtos.TaskTotal;
 import com.taskflow.time.TimeReportDtos.TimeReportResponse;
@@ -18,6 +22,7 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -127,6 +132,55 @@ class TimeReportServiceTest {
         assertThat(top).hasSize(TimeReportDtos.TOP_TASKS);
         assertThat(top.get(0).id()).isEqualTo(12L);
         assertThat(top.get(9).id()).isEqualTo(3L);
+    }
+
+    private static TaskSeconds logged(Long taskId, long minutes) {
+        return new TaskSeconds() {
+            @Override
+            public Long getTaskId() {
+                return taskId;
+            }
+
+            @Override
+            public long getSeconds() {
+                return minutes * 60;
+            }
+        };
+    }
+
+    @Test
+    void comparesEstimatedTasksWithAllTheirTime() {
+        Task review = task(12L, "Review", 60);
+        Task release = task(13L, "Release", 30);
+        docs.setStatus(TaskStatus.DONE);
+        review.setStatus(TaskStatus.DONE);
+        when(entries.findFinishedBetween(any(), any(), eq(1L))).thenReturn(List.of(
+                entry(review, alice, "2026-10-07T10:00", 20),
+                entry(docs, alice, "2026-10-07T12:00", 60),
+                entry(docs, alice, "2026-10-08T12:00", 10),
+                entry(build, alice, "2026-10-08T14:00", 30),
+                entry(release, alice, "2026-10-09T10:00", 30)));
+        // docs also has time from before the period or from someone else; build has no estimate
+        when(entries.sumFinishedByTask(Set.of(10L, 12L, 13L)))
+                .thenReturn(List.of(logged(10L, 200), logged(12L, 20), logged(13L, 30)));
+
+        EstimateReport estimates = service.report(FROM, TO, 1L).estimates();
+
+        // exactly on the estimate is not over it; the totals cover the done tasks only
+        assertThat(estimates).isEqualTo(new EstimateReport(3, 1, 2, 180 * 60, 220 * 60, List.of(
+                new EstimatedTask(10L, "Write the docs", TaskStatus.DONE, 120, 200 * 60),
+                new EstimatedTask(13L, "Release", TaskStatus.TODO, 30, 30 * 60),
+                new EstimatedTask(12L, "Review", TaskStatus.DONE, 60, 20 * 60))));
+    }
+
+    @Test
+    void withoutEstimatesThereIsNothingToCompare() {
+        when(entries.findFinishedBetween(any(), any(), any()))
+                .thenReturn(List.of(entry(build, alice, "2026-10-08T10:00", 30)));
+
+        assertThat(service.report(FROM, TO, null).estimates())
+                .isEqualTo(new EstimateReport(0, 0, 0, 0, 0, List.of()));
+        verify(entries, never()).sumFinishedByTask(any());
     }
 
     @Test

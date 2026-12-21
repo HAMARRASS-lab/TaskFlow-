@@ -1,4 +1,4 @@
-import { hourTicks, isoDate, presetRange, rangeDays, shortDate } from './report.models';
+import { EstimateReport, estimateAccuracy, estimateDifference, hourTicks, isoDate, presetRange, rangeDays, shortDate } from './report.models';
 
 describe('report models', () => {
   // a Thursday
@@ -22,6 +22,23 @@ describe('report models', () => {
   it('formats dates', () => {
     expect(isoDate(new Date(2026, 0, 5))).toBe('2026-01-05');
     expect(shortDate('2026-10-05')).toBe('Oct 5');
+  });
+
+  it('sums up how the done tasks compare with their estimates', () => {
+    const e = (doneCount: number, doneEstimatedSeconds: number, doneLoggedSeconds: number): EstimateReport =>
+      ({ taskCount: 3, overCount: 0, doneCount, doneEstimatedSeconds, doneLoggedSeconds, tasks: [] });
+    expect(estimateAccuracy(e(0, 0, 0))).toBeNull();
+    expect(estimateAccuracy(e(1, 3600, 4500))).toBe('25% over');
+    expect(estimateAccuracy(e(1, 3600, 2700))).toBe('25% under');
+    expect(estimateAccuracy(e(1, 3600, 3610))).toBe('on estimate');
+  });
+
+  it('compares a task with its estimate', () => {
+    const task = { id: 1, title: 'T', status: 'DONE' as const, estimateMinutes: 60, loggedSeconds: 2700 };
+    expect(estimateDifference(task)).toEqual({ text: '15m under', over: false });
+    expect(estimateDifference({ ...task, status: 'TODO' })).toEqual({ text: '15m left', over: false });
+    expect(estimateDifference({ ...task, loggedSeconds: 7200 })).toEqual({ text: '1h over', over: true });
+    expect(estimateDifference({ ...task, loggedSeconds: 3630 })).toEqual({ text: 'on estimate', over: false });
   });
 
   it('picks round hour gridlines', () => {

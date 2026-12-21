@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDateTime;
-
+import java.util.Collection;
 import java.util.List;
 
 public interface TimeEntryRepository extends JpaRepository<TimeEntry, Long> {
@@ -30,4 +30,18 @@ public interface TimeEntryRepository extends JpaRepository<TimeEntry, Long> {
             """)
     List<TimeEntry> findFinishedBetween(@Param("from") LocalDateTime from, @Param("until") LocalDateTime until,
                                         @Param("userId") Long userId);
+
+    /** All the finished time ever logged on each of the tasks, by anyone. Tasks without any are left out. */
+    @Query("""
+            select e.task.id as taskId, sum(e.seconds) as seconds from TimeEntry e
+            where e.endedAt is not null and e.task.id in :taskIds
+            group by e.task.id
+            """)
+    List<TaskSeconds> sumFinishedByTask(@Param("taskIds") Collection<Long> taskIds);
+
+    interface TaskSeconds {
+        Long getTaskId();
+
+        long getSeconds();
+    }
 }

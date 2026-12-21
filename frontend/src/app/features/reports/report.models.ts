@@ -1,3 +1,6 @@
+import { TaskStatus } from '../tasks/task.models';
+import { formatDuration } from '../tasks/time/time.models';
+
 /** Time logged between `from` and `to` (both included, `YYYY-MM-DD`); running timers count once stopped. */
 export interface TimeReport {
   from: string;
@@ -14,6 +17,19 @@ export interface TimeReport {
   byWeek: { weekStart: string; seconds: number }[];
   /** The ten tasks with the most time. */
   topTasks: { id: number; title: string; estimateMinutes: number | null; seconds: number }[];
+  estimates: EstimateReport;
+}
+
+/** Estimated tasks with time logged in the period, compared with all the time ever logged on them, by anyone. */
+export interface EstimateReport {
+  taskCount: number;
+  overCount: number;
+  doneCount: number;
+  /** Totals of the done tasks only: the others may still need more time. */
+  doneEstimatedSeconds: number;
+  doneLoggedSeconds: number;
+  /** At most ten, the furthest over their estimate first. */
+  tasks: { id: number; title: string; status: TaskStatus; estimateMinutes: number; loggedSeconds: number }[];
 }
 
 export type ReportPreset = 'WEEK' | 'LAST_4_WEEKS' | 'MONTH' | 'LAST_3_MONTHS';
@@ -77,6 +93,23 @@ export function rangeDays(range: DateRange): number {
 /** "2026-10-05" → "Oct 5". */
 export function shortDate(iso: string): string {
   return parseIsoDate(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+/** How the done tasks went overall: "22% over", "10% under" or "on estimate". `null` when none is done. */
+export function estimateAccuracy(e: EstimateReport): string | null {
+  if (!e.doneCount || !e.doneEstimatedSeconds) return null;
+  const percent = Math.round((e.doneLoggedSeconds / e.doneEstimatedSeconds - 1) * 100);
+  if (!percent) return 'on estimate';
+  return percent > 0 ? `${percent}% over` : `${-percent}% under`;
+}
+
+/** One task against its estimate: "1h over", "on estimate", and "45m under" once done or "45m left" before. */
+export function estimateDifference(task: EstimateReport['tasks'][number]): { text: string; over: boolean } {
+  const diff = task.loggedSeconds - task.estimateMinutes * 60;
+  // durations drop the seconds, so less than a minute apart would read "0m"
+  if (Math.abs(diff) < 60) return { text: 'on estimate', over: false };
+  if (diff > 0) return { text: `${formatDuration(diff)} over`, over: true };
+  return { text: `${formatDuration(-diff)} ${task.status === 'DONE' ? 'under' : 'left'}`, over: false };
 }
 
 /**
